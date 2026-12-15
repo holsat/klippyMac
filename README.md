@@ -1,6 +1,11 @@
 # Klippy (macOS + iPhone)
 
-A native macOS and iOS recreation of KDE's **Klipper** clipboard manager, built with Swift 6, SwiftUI, CloudKit, and iCloud Drive.
+A native macOS and iOS recreation of KDE's **Klipper** clipboard manager, built with Swift 6, SwiftUI, CloudKit, and iCloud Drive. Inspired by Klippy from the KDE Linux desktop. This was one shot developed using Google Anti-Gravity. The story behind it is that I used to use the clipboard manager that came with parallels desktop toolbox. I rebooted my computer one day and found that after not renewing parallels (for $150/yr) that my clipboard manager was no longer working without a license key. 
+
+Being pretty annoyed by that I loaded up GoogleAntiGravity and put in the following prompt:
+"KDE Linux has a very good clipboard manager called Klipper that MacOs seems to lack. Can you port or recreate Klippy and all of it's features for MacOS and have it sync to my iphone and back itself up to icloud?"
+
+10 minutes later and a couple rounds of debugging and this is the result. Use it, fork it, abuse it, just abide by the license and have fun kids!
 
 ## Features
 
