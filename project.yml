@@ -1,0 +1,59 @@
+name: Klippy
+options:
+  bundleIdPrefix: com.klippy
+  deploymentTarget:
+    macOS: "14.0"
+    iOS: "17.0"
+  xcodeVersion: "16.0"
+
+packages:
+  KlippyCore:
+    path: KlippyCore
+
+targets:
+  KlippyMac:
+    type: application
+    platform: macOS
+    sources:
+      - path: KlippyMac/Sources
+    dependencies:
+      - package: KlippyCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.klippy.mac
+        PRODUCT_NAME: Klippy
+        SWIFT_VERSION: "6.0"
+        CODE_SIGN_ENTITLEMENTS: KlippyMac/KlippyMac.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+    info:
+      path: KlippyMac/Info.plist
+      properties:
+        LSUIElement: true
+        CFBundleDisplayName: Klippy
+        NSPrincipalClass: NSApplication
+
+  KlippyiOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: KlippyiOS/Sources
+    dependencies:
+      - package: KlippyCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.klippy.ios
+        PRODUCT_NAME: Klippy
+        SWIFT_VERSION: "6.0"
+        CODE_SIGN_ENTITLEMENTS: KlippyiOS/KlippyiOS.entitlements
+    info:
+      path: KlippyiOS/Info.plist
+      properties:
+        CFBundleDisplayName: Klippy
+        UILaunchScreen: {}
+        UIBackgroundModes:
+          - remote-notification
+        NSUbiquitousContainers:
+          iCloud.com.klippy.app:
+            NSUbiquitousContainerIsDocumentScopePublic: true
+            NSUbiquitousContainerName: Klippy
+            NSUbiquitousContainerSupportedFolderLevels: Any

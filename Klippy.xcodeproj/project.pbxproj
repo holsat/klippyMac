@@ -1,0 +1,466 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0AB428448C8AB2E8AA5E4142 /* KlippyCore in Frameworks */ = {isa = PBXBuildFile; productRef = 95F6F9D5D55A470D3D010706 /* KlippyCore */; };
+		1BA8916035ED9878837BAF5A /* KlippyMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1466E9D624F37C3D28787C85 /* KlippyMacApp.swift */; };
+		2DA186651630F6FA61288600 /* FloatingHUDController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5356DD6E92B86E2DB9C1FB3 /* FloatingHUDController.swift */; };
+		2E37835A08E2779812D31F8B /* ClipDetailSheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A4CA85E9AA26A16A36D38E9 /* ClipDetailSheets.swift */; };
+		2F6A5EFE282DE547FDF900F4 /* MacSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFCE62FCB7D55DFCE28F7E78 /* MacSettingsView.swift */; };
+		3B17697CA455081C5A8FA1FE /* MacClipboardMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D1F9829B3EAA2B9CD17E0AF /* MacClipboardMonitor.swift */; };
+		46CB944098A31BBA482F7D13 /* KlippyiOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBCBEF1F5756B56643376A85 /* KlippyiOSApp.swift */; };
+		87DDF9854FA54C7CC8B22755 /* iOSClipboardMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCB950C516301C29210D83C9 /* iOSClipboardMonitor.swift */; };
+		8DD63AD59E05467BB1DC0351 /* GlobalHotkeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6D814514B82E77C0855A245 /* GlobalHotkeyManager.swift */; };
+		C3F36A2B99A115657778A440 /* KlippyCore in Frameworks */ = {isa = PBXBuildFile; productRef = 62E1E77927FE27351A77B88F /* KlippyCore */; };
+		CF14424841C4D97B93E801E3 /* iOSSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB832C885AD1F98DB5DEC108 /* iOSSettingsView.swift */; };
+		EBDD6C29A583E900B0FB10A2 /* iOSHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A01AF0CC5B32031CC0F507C /* iOSHistoryView.swift */; };
+		F76FA3EC80D180031D1C140C /* ClipboardPopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCAAFF20CD108B688B2B4114 /* ClipboardPopoverView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		11138F28267647E8890E7AB6 /* KlippyMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KlippyMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1466E9D624F37C3D28787C85 /* KlippyMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KlippyMacApp.swift; sourceTree = "<group>"; };
+		4F04B8B5A7711EEC2D96F435 /* KlippyCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = KlippyCore; path = KlippyCore; sourceTree = SOURCE_ROOT; };
+		6D1F9829B3EAA2B9CD17E0AF /* MacClipboardMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacClipboardMonitor.swift; sourceTree = "<group>"; };
+		7A4CA85E9AA26A16A36D38E9 /* ClipDetailSheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipDetailSheets.swift; sourceTree = "<group>"; };
+		9A01AF0CC5B32031CC0F507C /* iOSHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSHistoryView.swift; sourceTree = "<group>"; };
+		A5356DD6E92B86E2DB9C1FB3 /* FloatingHUDController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingHUDController.swift; sourceTree = "<group>"; };
+		AB832C885AD1F98DB5DEC108 /* iOSSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSSettingsView.swift; sourceTree = "<group>"; };
+		BCB950C516301C29210D83C9 /* iOSClipboardMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSClipboardMonitor.swift; sourceTree = "<group>"; };
+		BFCE62FCB7D55DFCE28F7E78 /* MacSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacSettingsView.swift; sourceTree = "<group>"; };
+		C0E7CD8724DF57A34E00DA6D /* KlippyiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = KlippyiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D6D814514B82E77C0855A245 /* GlobalHotkeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalHotkeyManager.swift; sourceTree = "<group>"; };
+		FBCBEF1F5756B56643376A85 /* KlippyiOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KlippyiOSApp.swift; sourceTree = "<group>"; };
+		FCAAFF20CD108B688B2B4114 /* ClipboardPopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardPopoverView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		9DB33CEB931C73A7B7B4AFDF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0AB428448C8AB2E8AA5E4142 /* KlippyCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F3B5BC7E7BD02EA24B325A21 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C3F36A2B99A115657778A440 /* KlippyCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3EADDEB1B6E3C125ACFBCCD1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C0E7CD8724DF57A34E00DA6D /* KlippyiOS.app */,
+				11138F28267647E8890E7AB6 /* KlippyMac.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6338B624A0C082240A48960C /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				FCAAFF20CD108B688B2B4114 /* ClipboardPopoverView.swift */,
+				7A4CA85E9AA26A16A36D38E9 /* ClipDetailSheets.swift */,
+				A5356DD6E92B86E2DB9C1FB3 /* FloatingHUDController.swift */,
+				D6D814514B82E77C0855A245 /* GlobalHotkeyManager.swift */,
+				1466E9D624F37C3D28787C85 /* KlippyMacApp.swift */,
+				6D1F9829B3EAA2B9CD17E0AF /* MacClipboardMonitor.swift */,
+				BFCE62FCB7D55DFCE28F7E78 /* MacSettingsView.swift */,
+			);
+			name = Sources;
+			path = KlippyMac/Sources;
+			sourceTree = "<group>";
+		};
+		886AE9274EE55824793B0A19 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				4F04B8B5A7711EEC2D96F435 /* KlippyCore */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		A50E3CE6CA0996C5C3BC9103 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				BCB950C516301C29210D83C9 /* iOSClipboardMonitor.swift */,
+				9A01AF0CC5B32031CC0F507C /* iOSHistoryView.swift */,
+				AB832C885AD1F98DB5DEC108 /* iOSSettingsView.swift */,
+				FBCBEF1F5756B56643376A85 /* KlippyiOSApp.swift */,
+			);
+			name = Sources;
+			path = KlippyiOS/Sources;
+			sourceTree = "<group>";
+		};
+		EA8A9BA99C279D89F3E2DC68 = {
+			isa = PBXGroup;
+			children = (
+				886AE9274EE55824793B0A19 /* Packages */,
+				A50E3CE6CA0996C5C3BC9103 /* Sources */,
+				6338B624A0C082240A48960C /* Sources */,
+				3EADDEB1B6E3C125ACFBCCD1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		077E7061D73C46FF688D473C /* KlippyiOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CD6EAEB5DD2034825FAA70D7 /* Build configuration list for PBXNativeTarget "KlippyiOS" */;
+			buildPhases = (
+				D057B1808F12D757EDAD88A8 /* Sources */,
+				F3B5BC7E7BD02EA24B325A21 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KlippyiOS;
+			packageProductDependencies = (
+				62E1E77927FE27351A77B88F /* KlippyCore */,
+			);
+			productName = KlippyiOS;
+			productReference = C0E7CD8724DF57A34E00DA6D /* KlippyiOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		216BE5DE1C7898141B33C5DE /* KlippyMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8809A63ECBAEC45A4543335D /* Build configuration list for PBXNativeTarget "KlippyMac" */;
+			buildPhases = (
+				80A731AE9353A748C5F04952 /* Sources */,
+				9DB33CEB931C73A7B7B4AFDF /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KlippyMac;
+			packageProductDependencies = (
+				95F6F9D5D55A470D3D010706 /* KlippyCore */,
+			);
+			productName = KlippyMac;
+			productReference = 11138F28267647E8890E7AB6 /* KlippyMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1A4AE4BFEC5BC0DC45AF696D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 072986FA2B8543EBEEA36F9C /* Build configuration list for PBXProject "Klippy" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = EA8A9BA99C279D89F3E2DC68;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				F74BB68883EE2729BC16534F /* XCLocalSwiftPackageReference "KlippyCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3EADDEB1B6E3C125ACFBCCD1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				216BE5DE1C7898141B33C5DE /* KlippyMac */,
+				077E7061D73C46FF688D473C /* KlippyiOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		80A731AE9353A748C5F04952 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2E37835A08E2779812D31F8B /* ClipDetailSheets.swift in Sources */,
+				F76FA3EC80D180031D1C140C /* ClipboardPopoverView.swift in Sources */,
+				2DA186651630F6FA61288600 /* FloatingHUDController.swift in Sources */,
+				8DD63AD59E05467BB1DC0351 /* GlobalHotkeyManager.swift in Sources */,
+				1BA8916035ED9878837BAF5A /* KlippyMacApp.swift in Sources */,
+				3B17697CA455081C5A8FA1FE /* MacClipboardMonitor.swift in Sources */,
+				2F6A5EFE282DE547FDF900F4 /* MacSettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D057B1808F12D757EDAD88A8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				46CB944098A31BBA482F7D13 /* KlippyiOSApp.swift in Sources */,
+				87DDF9854FA54C7CC8B22755 /* iOSClipboardMonitor.swift in Sources */,
+				EBDD6C29A583E900B0FB10A2 /* iOSHistoryView.swift in Sources */,
+				CF14424841C4D97B93E801E3 /* iOSSettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0D9D7EFBBB3968575D454FB8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		4B2C4CC8BD34120ED9F7B41D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = KlippyiOS/KlippyiOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = KlippyiOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.klippy.ios;
+				PRODUCT_NAME = Klippy;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5A1D4CC4F39DB485B7557A69 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = KlippyiOS/KlippyiOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = KlippyiOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.klippy.ios;
+				PRODUCT_NAME = Klippy;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		5FD4E400AF0E9EB809FEC4FA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = KlippyMac/KlippyMac.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = KlippyMac/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.klippy.mac;
+				PRODUCT_NAME = Klippy;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		AF188BD9D6C4DB8413C1D2DF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		B75B1B931754088AB1897D55 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = KlippyMac/KlippyMac.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = KlippyMac/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.klippy.mac;
+				PRODUCT_NAME = Klippy;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		072986FA2B8543EBEEA36F9C /* Build configuration list for PBXProject "Klippy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0D9D7EFBBB3968575D454FB8 /* Debug */,
+				AF188BD9D6C4DB8413C1D2DF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8809A63ECBAEC45A4543335D /* Build configuration list for PBXNativeTarget "KlippyMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B75B1B931754088AB1897D55 /* Debug */,
+				5FD4E400AF0E9EB809FEC4FA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CD6EAEB5DD2034825FAA70D7 /* Build configuration list for PBXNativeTarget "KlippyiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4B2C4CC8BD34120ED9F7B41D /* Debug */,
+				5A1D4CC4F39DB485B7557A69 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		F74BB68883EE2729BC16534F /* XCLocalSwiftPackageReference "KlippyCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = KlippyCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		62E1E77927FE27351A77B88F /* KlippyCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = KlippyCore;
+		};
+		95F6F9D5D55A470D3D010706 /* KlippyCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = KlippyCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 1A4AE4BFEC5BC0DC45AF696D /* Project object */;
+}
