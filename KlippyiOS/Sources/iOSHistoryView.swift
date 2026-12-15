@@ -112,7 +112,7 @@ struct iOSHistoryView: View {
                     Button {
                         Task { await syncService.syncNow(with: store) }
                     } label: {
-                        Image(systemName: syncService.status == .syncing ? "icloud.and.arrow.up.and.down" : "icloud")
+                        Image(systemName: syncService.status == .syncing ? "arrow.clockwise.icloud" : "icloud")
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {

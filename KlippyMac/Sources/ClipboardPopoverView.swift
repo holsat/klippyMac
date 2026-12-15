@@ -240,7 +240,7 @@ struct ClipboardPopoverView: View {
 
     private var syncIconName: String {
         switch syncService.status {
-        case .syncing: return "icloud.and.arrow.up.and.down"
+        case .syncing: return "arrow.clockwise.icloud"
         case .synced: return "checkmark.icloud"
         case .unavailable, .error: return "exclamationmark.icloud"
         case .idle: return "icloud"
