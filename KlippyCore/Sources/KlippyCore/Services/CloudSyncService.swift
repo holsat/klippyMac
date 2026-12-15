@@ -29,10 +29,12 @@ public enum CloudSyncStatus: Equatable, Sendable {
 }
 
 /// Handles CloudKit private-database synchronization of clipboard items and action rules between Mac and iPhone.
+/// Uses a custom `CKRecordZone` + `recordZoneChanges` so no manual CloudKit Dashboard indexes are required.
 @MainActor
 @Observable
 public final class CloudSyncService {
     public static let defaultContainerIdentifier = "iCloud.com.klippy.app"
+    public static let zoneID = CKRecordZone.ID(zoneName: "KlippyZone", ownerName: CKCurrentUserDefaultName)
     public static let clipItemRecordType = "ClipItem"
     public static let actionRuleRecordType = "ClipActionRule"
 
@@ -104,15 +106,14 @@ public final class CloudSyncService {
         let database = container.privateCloudDatabase
 
         do {
-            // 1. Pull remote ClipItems
-            let remoteItems = try await fetchAllClipItems(from: database)
-            store.mergeRemoteItems(remoteItems)
+            try await ensureZoneExists(in: database)
 
-            // 2. Pull remote ActionRules
-            let remoteRules = try await fetchAllActionRules(from: database)
+            // 1. Pull remote ClipItems & ActionRules via zone changes (no queryable index needed)
+            let (remoteItems, remoteRules) = try await fetchZoneRecords(from: database)
+            store.mergeRemoteItems(remoteItems)
             store.mergeRemoteRules(remoteRules)
 
-            // 3. Push local active/recent items & rules
+            // 2. Push local active/recent items & rules
             let itemsToPush = Array(store.allItems.prefix(200))
             if !itemsToPush.isEmpty {
                 try await pushClipItems(itemsToPush, to: database)
@@ -135,25 +136,23 @@ public final class CloudSyncService {
         guard await checkAccountStatus(), let container else { return }
 
         do {
-            try await pushClipItems(items, to: container.privateCloudDatabase)
+            let database = container.privateCloudDatabase
+            try await ensureZoneExists(in: database)
+            try await pushClipItems(items, to: database)
             status = .synced(Date())
         } catch {
             status = .error(error.localizedDescription)
         }
     }
 
-    /// Registers silent push subscriptions so Mac & iPhone notify each other when clipboard items change.
+    /// Registers a zone subscription so Mac & iPhone notify each other when clipboard items change.
     public func ensureSubscriptions() async {
         guard await checkAccountStatus(), let container else { return }
         let database = container.privateCloudDatabase
+        try? await ensureZoneExists(in: database)
 
-        let subscriptionID = "klippy-clipitem-changes"
-        let subscription = CKQuerySubscription(
-            recordType: Self.clipItemRecordType,
-            predicate: NSPredicate(value: true),
-            subscriptionID: subscriptionID,
-            options: [.firesOnRecordCreation, .firesOnRecordUpdate, .firesOnRecordDeletion]
-        )
+        let subscriptionID = "klippy-zone-changes"
+        let subscription = CKRecordZoneSubscription(zoneID: Self.zoneID, subscriptionID: subscriptionID)
 
         let info = CKSubscription.NotificationInfo()
         info.shouldSendContentAvailable = true
@@ -165,7 +164,7 @@ public final class CloudSyncService {
     // MARK: - Record Mapping
 
     public static func record(from item: ClipItem) throws -> (CKRecord, [URL]) {
-        let recordID = CKRecord.ID(recordName: item.id.uuidString)
+        let recordID = CKRecord.ID(recordName: item.id.uuidString, zoneID: zoneID)
         let record = CKRecord(recordType: clipItemRecordType, recordID: recordID)
         record["contentType"] = item.contentType.rawValue
         record["textContent"] = item.textContent
@@ -236,15 +235,57 @@ public final class CloudSyncService {
 
     // MARK: - Private CloudKit Helpers
 
-    private func fetchAllClipItems(from database: CKDatabase) async throws -> [ClipItem] {
-        let query = CKQuery(recordType: Self.clipItemRecordType, predicate: NSPredicate(value: true))
-        query.sortDescriptors = [NSSortDescriptor(key: "updatedAt", ascending: false)]
+    private func ensureZoneExists(in database: CKDatabase) async throws {
+        let zone = CKRecordZone(zoneID: Self.zoneID)
+        _ = try await database.save(zone)
+    }
 
-        let (results, _) = try await database.records(matching: query, resultsLimit: 250)
-        return results.compactMap { _, result in
-            guard case .success(let record) = result else { return nil }
-            return Self.clipItem(from: record)
+    private func fetchZoneRecords(from database: CKDatabase) async throws -> ([ClipItem], [ClipActionRule]) {
+        var items: [ClipItem] = []
+        var rules: [ClipActionRule] = []
+        let decoder = JSONDecoder()
+
+        var currentToken: CKServerChangeToken? = nil
+        var moreComing = true
+
+        while moreComing {
+            let changes = try await database.recordZoneChanges(
+                inZoneWith: Self.zoneID,
+                since: currentToken
+            )
+
+            for (_, result) in changes.modificationResultsByID {
+                guard case .success(let modification) = result else { continue }
+                let record = modification.record
+                if record.recordType == Self.clipItemRecordType,
+                   let item = Self.clipItem(from: record) {
+                    items.append(item)
+                } else if record.recordType == Self.actionRuleRecordType,
+                          let uuid = UUID(uuidString: record.recordID.recordName),
+                          let name = record["name"] as? String,
+                          let pattern = record["pattern"] as? String,
+                          let commandsData = record["commandsData"] as? Data,
+                          let commands = try? decoder.decode([ClipActionCommand].self, from: commandsData) {
+                    rules.append(
+                        ClipActionRule(
+                            id: uuid,
+                            name: name,
+                            pattern: pattern,
+                            isCaseSensitive: (record["isCaseSensitive"] as? Int ?? 0) == 1,
+                            isEnabled: (record["isEnabled"] as? Int ?? 1) == 1,
+                            autoTrigger: (record["autoTrigger"] as? Int ?? 0) == 1,
+                            commands: commands,
+                            updatedAt: record["updatedAt"] as? Date ?? Date()
+                        )
+                    )
+                }
+            }
+
+            currentToken = changes.changeToken
+            moreComing = changes.moreComing
         }
+
+        return (items, rules)
     }
 
     private func pushClipItems(_ items: [ClipItem], to database: CKDatabase) async throws {
@@ -265,36 +306,10 @@ public final class CloudSyncService {
         _ = try await database.modifyRecords(saving: records, deleting: [], savePolicy: .changedKeys)
     }
 
-    private func fetchAllActionRules(from database: CKDatabase) async throws -> [ClipActionRule] {
-        let query = CKQuery(recordType: Self.actionRuleRecordType, predicate: NSPredicate(value: true))
-        let (results, _) = try await database.records(matching: query, resultsLimit: 100)
-        let decoder = JSONDecoder()
-        return results.compactMap { _, result in
-            guard case .success(let record) = result,
-                  let uuid = UUID(uuidString: record.recordID.recordName),
-                  let name = record["name"] as? String,
-                  let pattern = record["pattern"] as? String,
-                  let commandsData = record["commandsData"] as? Data,
-                  let commands = try? decoder.decode([ClipActionCommand].self, from: commandsData) else {
-                return nil
-            }
-            return ClipActionRule(
-                id: uuid,
-                name: name,
-                pattern: pattern,
-                isCaseSensitive: (record["isCaseSensitive"] as? Int ?? 0) == 1,
-                isEnabled: (record["isEnabled"] as? Int ?? 1) == 1,
-                autoTrigger: (record["autoTrigger"] as? Int ?? 0) == 1,
-                commands: commands,
-                updatedAt: record["updatedAt"] as? Date ?? Date()
-            )
-        }
-    }
-
     private func pushActionRules(_ rules: [ClipActionRule], to database: CKDatabase) async throws {
         let encoder = JSONEncoder()
         let records: [CKRecord] = try rules.map { rule in
-            let recordID = CKRecord.ID(recordName: rule.id.uuidString)
+            let recordID = CKRecord.ID(recordName: rule.id.uuidString, zoneID: Self.zoneID)
             let record = CKRecord(recordType: Self.actionRuleRecordType, recordID: recordID)
             record["name"] = rule.name
             record["pattern"] = rule.pattern
