@@ -23,9 +23,9 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		11138F28267647E8890E7AB6 /* KlippyMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KlippyMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		11138F28267647E8890E7AB6 /* Klippy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Klippy.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1466E9D624F37C3D28787C85 /* KlippyMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KlippyMacApp.swift; sourceTree = "<group>"; };
-		4F04B8B5A7711EEC2D96F435 /* KlippyCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = KlippyCore; path = KlippyCore; sourceTree = SOURCE_ROOT; };
+		4F04B8B5A7711EEC2D96F435 /* KlippyCore */ = {isa = PBXFileReference; lastKnownFileType = folder; path = KlippyCore; sourceTree = SOURCE_ROOT; };
 		6D1F9829B3EAA2B9CD17E0AF /* MacClipboardMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacClipboardMonitor.swift; sourceTree = "<group>"; };
 		7A4CA85E9AA26A16A36D38E9 /* ClipDetailSheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipDetailSheets.swift; sourceTree = "<group>"; };
 		9A01AF0CC5B32031CC0F507C /* iOSHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSHistoryView.swift; sourceTree = "<group>"; };
@@ -33,7 +33,7 @@
 		AB832C885AD1F98DB5DEC108 /* iOSSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSSettingsView.swift; sourceTree = "<group>"; };
 		BCB950C516301C29210D83C9 /* iOSClipboardMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSClipboardMonitor.swift; sourceTree = "<group>"; };
 		BFCE62FCB7D55DFCE28F7E78 /* MacSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacSettingsView.swift; sourceTree = "<group>"; };
-		C0E7CD8724DF57A34E00DA6D /* KlippyiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = KlippyiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C0E7CD8724DF57A34E00DA6D /* Klippy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Klippy.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D6D814514B82E77C0855A245 /* GlobalHotkeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalHotkeyManager.swift; sourceTree = "<group>"; };
 		FBCBEF1F5756B56643376A85 /* KlippyiOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KlippyiOSApp.swift; sourceTree = "<group>"; };
 		FCAAFF20CD108B688B2B4114 /* ClipboardPopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardPopoverView.swift; sourceTree = "<group>"; };
@@ -62,8 +62,8 @@
 		3EADDEB1B6E3C125ACFBCCD1 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				C0E7CD8724DF57A34E00DA6D /* KlippyiOS.app */,
-				11138F28267647E8890E7AB6 /* KlippyMac.app */,
+				C0E7CD8724DF57A34E00DA6D /* Klippy.app */,
+				11138F28267647E8890E7AB6 /* Klippy.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -132,7 +132,7 @@
 				62E1E77927FE27351A77B88F /* KlippyCore */,
 			);
 			productName = KlippyiOS;
-			productReference = C0E7CD8724DF57A34E00DA6D /* KlippyiOS.app */;
+			productReference = C0E7CD8724DF57A34E00DA6D /* Klippy.app */;
 			productType = "com.apple.product-type.application";
 		};
 		216BE5DE1C7898141B33C5DE /* KlippyMac */ = {
@@ -151,7 +151,7 @@
 				95F6F9D5D55A470D3D010706 /* KlippyCore */,
 			);
 			productName = KlippyMac;
-			productReference = 11138F28267647E8890E7AB6 /* KlippyMac.app */;
+			productReference = 11138F28267647E8890E7AB6 /* Klippy.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -162,8 +162,6 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
-				TargetAttributes = {
-				};
 			};
 			buildConfigurationList = 072986FA2B8543EBEEA36F9C /* Build configuration list for PBXProject "Klippy" */;
 			developmentRegion = en;
@@ -286,6 +284,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = KlippyiOS/KlippyiOS.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = 8GS22HX7VH;
 				INFOPLIST_FILE = KlippyiOS/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -305,6 +304,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = KlippyiOS/KlippyiOS.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = 8GS22HX7VH;
 				INFOPLIST_FILE = KlippyiOS/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -323,7 +323,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = KlippyMac/KlippyMac.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = 8GS22HX7VH;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = KlippyMac/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -332,6 +335,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.klippy.mac;
 				PRODUCT_NAME = Klippy;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
 				SWIFT_VERSION = 6.0;
 			};
@@ -398,7 +402,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = KlippyMac/KlippyMac.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = 8GS22HX7VH;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = KlippyMac/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -407,6 +414,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.klippy.mac;
 				PRODUCT_NAME = Klippy;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
 				SWIFT_VERSION = 6.0;
 			};

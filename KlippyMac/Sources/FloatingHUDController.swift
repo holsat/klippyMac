@@ -41,6 +41,7 @@ public final class FloatingHUDController {
 
         guard let panel else { return }
         let hostingView = NSHostingView(rootView: content())
+        hostingView.sizingOptions = []
         hostingView.frame = NSRect(x: 0, y: 0, width: 440, height: 520)
         panel.contentView = hostingView
 

@@ -39,12 +39,12 @@ struct KlippyMacApp: App {
                     NSApp.activate(ignoringOtherApps: true)
                 }
             )
-            .onAppear {
+            .task {
                 bootstrapIfNeeded()
             }
         } label: {
             Image(systemName: "clipboard")
-                .onAppear {
+                .task {
                     bootstrapIfNeeded()
                 }
         }

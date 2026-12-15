@@ -35,9 +35,11 @@ struct ClipboardPopoverView: View {
         }
         .frame(width: 440, height: 520)
         .background(.ultraThickMaterial)
-        .onAppear {
-            searchFocused = true
+        .task {
             selectedID = items.first?.id
+            DispatchQueue.main.async {
+                searchFocused = true
+            }
         }
         .onChange(of: items) { _, newItems in
             if let selectedID, newItems.contains(where: { $0.id == selectedID }) {

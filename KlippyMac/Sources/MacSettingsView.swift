@@ -161,7 +161,7 @@ private struct ActionRulesSettingsTab: View {
                 )
             }
         }
-        .onAppear {
+        .task {
             if selectedRuleID == nil {
                 selectedRuleID = store.actionRules.first?.id
             }
@@ -371,7 +371,7 @@ private struct SyncAndBackupSettingsTab: View {
             }
         }
         .formStyle(.grouped)
-        .onAppear {
+        .task {
             backupService.refreshBackups()
         }
         .alert("Backup Restore", isPresented: Binding(
